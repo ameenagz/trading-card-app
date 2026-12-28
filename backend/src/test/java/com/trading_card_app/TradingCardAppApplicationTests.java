@@ -1,4 +1,4 @@
-package com.example.trading_card_app;
+package com.trading_card_app;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
