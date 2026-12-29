@@ -1,0 +1,100 @@
+<div class="home-page">
+    <header class="site-header">
+        <a class="application-logo" routerLink="/">
+            <h1>Trading Card Marketplace</h1>
+        </a>
+        <div class="header-center">
+        <!--Search Bar-->
+        <form class="search-form" (ngSubmit)="searchCards()">
+            <input
+                type="search"
+                name="searchQuery"
+                [(ngModel)]="Search for trading cards..."
+                aria-label="Search trading cards"
+            />
+            <button type="submit" [disabled]="!searchQuery.trim()">
+                Search
+            </button>
+        </form>
+        <!--Featured Categories-->
+        <nav class="category-navigation"
+            aria-label="Featured card categories">
+
+            @for(category of categories; track category){
+                <button type="button" (click)="searchByCategory(category)">{{ category }}</button>
+            }
+        </nav>
+        </div>
+        <!--Shopping Cart-->
+        <a class="cart-link" routerLink="/cart">
+            <!--For Cart Icon to be used later: <span class="cart-icon"></span>-->
+            <span>Cart</span>
+            <span class="cart-count"> {{ cartItemCount }}</span>
+        </a>
+    </header>
+    <!--Main Content-->
+    <div class="home-layout">
+        <!--Account/Settings-->
+        <aside class="account-sidebar">
+            <section class="account-panel">
+                <h2>Account / Settings</h2>
+                <nav class="account-navigation">
+                    <a routerLink="/login">Log In</a>
+                    <a routerLink="/register">Create Account</a>
+                    <a routerLink="/account">My Account</a>
+                </nav>
+            </section>
+        </aside>
+        <!--Main Content-->
+        <main class="main-content">
+            <!--Featured Section-->
+            <section class="featured-section">
+                <div class="featured-grid">
+                    @for(deal of featuredDeals; track deal){
+                        <article class="featured-card">
+                            <div class="featured-card-image">
+                                <span>Featured Card Image</span>
+                            </div>
+                            <div class="featured-card-content">
+                                <h2>{{ deal }}</h2>
+                                <p>
+                                    Featured trading card offers will appear here.
+                                </p>
+                                <a routerLink="/search">
+                                    Browse Cards
+                                </a>
+                            </div>
+                        </article>
+                    }
+                </div>
+            </section>
+            <!--Suggested Cards-->
+            @if(hasPurchaseHistory){
+                <section class="suggested-section">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Suggested for You</h2>
+                            <p>Cards selected based on your previous purchases.</p>
+                        </div>
+                    </div>
+                    @if(suggestedCards.length > 0){
+                        <div class="suggested-grid">
+                            @for (card of suggestedCards; track card.id){
+                                <a class="suggested-card" [routerLink]="['/cards', card.id]">
+                                    <div class="suggested-card-image">{{ card.game }}</div>
+                                    <div class="suggested-card-info">
+                                        <h3>{{ card.name }}</h3>
+                                        <p>{{ card.rarity }}</p>
+                                        <span>Card #{{ card.cardNumber }}</span>
+                                    </div>
+                                </a>
+                            }
+                        </div>
+                    } @else{
+                        <p>No suggested cards are available right now.</p>
+                    }
+                </section>
+            }
+        </main>
+    </div>
+</div>
