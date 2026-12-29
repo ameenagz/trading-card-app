@@ -1,3 +1,5 @@
+package com.trading_card_app.controller;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -15,9 +17,19 @@ public class TradingCardController {
         this.service = service;
     }
     
-    @GetMapping
-    public List<TradingCard> getAllCards(){
-        return service.getAllCards();
+    @GetMapping("/search")
+    public List<TradingCard> searchCards(@RequestParam String query){
+        return service.searchCards(query);
+    }
+
+    @GetMapping("/category/{game}")
+    public List<TradingCard> getCardsByGame(@PathVariable String game){
+        return service.getCardsByGame(game);
+    }
+
+    @GetMapping("/{id}")
+    public TradingCard getCardById(@PathVariable Long id){
+        return service.getCardById(id);
     }
 
     @PostMapping

@@ -1,3 +1,5 @@
+package com.trading_card_app.model;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import lombok.Getter;
@@ -14,7 +16,7 @@ public class TradingCard {
     private long id;
     private String name;
     private String game;
-    private String Rarity;
+    private String rarity;
     private long card_number;
     
 }
