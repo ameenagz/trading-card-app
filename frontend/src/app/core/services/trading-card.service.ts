@@ -1,5 +1,7 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
+import { inject } from "@angular/core";
+import { TradingCard } from "../../features/cards/models/trading-card.model";
 
 @Injectable({
     providedIn: 'root'
