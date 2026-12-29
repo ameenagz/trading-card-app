@@ -1,6 +1,7 @@
 package com.trading_card_app.service;
 
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -43,5 +44,11 @@ public class UserService {
             // Two people can pick the same name at the same moment. The unique column stops the second one.
             throw new UsernameTakenException(request.username());
         }
+    }
+
+    public UserResponse getByUsername(String username) {
+        return userRepository.findByUsername(username)
+                .map(UserResponse::from)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
     }
 }
