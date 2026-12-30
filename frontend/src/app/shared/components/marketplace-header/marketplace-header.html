@@ -1,0 +1,46 @@
+<header class="marketplace-header">
+    <div class="header-main">
+        <a class="application-logo" routerLink="/">
+            Trading Card Marketplace
+        </a>
+        <form class="search-form" (ngSubmit)="searchCards()">
+            <input
+                type="text"
+                name="searchQuery"
+                [(ngModel)]="searchQuery"
+                placeholder="Search trading cards..."
+                aria-label="Search trading cards"
+            />
+            <button type="submit">
+                Search
+            </button>
+        </form>
+        <button
+            type="button"
+            class="cart-button"
+            disabled
+            title="Shopping card functionality is not implemented yet">
+            Cart ({{ cartItemCount }})
+        </button>
+        <button
+            type="button"
+            class="menu-toggle"
+            (click)="toggleMenu()"
+            [attr.aria-expanded]="menuOpen()"
+            aria-label="Toggle category menu">
+            :=:
+        </button>
+    </div>
+    <nav
+        class="category-bar"
+        [class.open]="menuOpen()"
+        aria-label="Card categories">
+    @for(category of categories; track category){
+        <button
+            type="button"
+            (click)="searchByCategory(category)">
+            {{ category }}
+        </button>
+    }
+    </nav>
+</header>
