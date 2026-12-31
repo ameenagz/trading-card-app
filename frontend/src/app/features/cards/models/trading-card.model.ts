@@ -5,4 +5,6 @@ export interface TradingCard{
     game: string;
     rarity: string;
     cardNumber: string;
+    description: string;
+    imageUrl?: string | null;
 }

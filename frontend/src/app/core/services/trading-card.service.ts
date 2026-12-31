@@ -1,6 +1,7 @@
-import { HttpClient } from "@angular/common/http";
+import { HttpClient, HttpParams } from "@angular/common/http";
 import { Injectable, inject } from "@angular/core";
 import { TradingCard } from "../../features/cards/models/trading-card.model";
+import { CardSearchResult } from "../../features/cards/models/card-search-result.model";
 
 @Injectable({
     providedIn: 'root'
@@ -12,10 +13,17 @@ export class TradingCardService{
 
     getAllCards(){return this.http.get<TradingCard[]>(this.apiUrl);}
     
-    searchCards(query: string){
-        return this.http.get<TradingCard[]>(
+    searchCards(query: string, selectedGame: string){
+        let params = new HttpParams();
+        if(query.trim()){
+            params = params.set('query', query.trim());
+        }
+        if(selectedGame){
+            params = params.set('game', selectedGame);
+        }
+        return this.http.get<CardSearchResult[]>(
             `${this.apiUrl}/search`,
-            {params: { query } }
+            {params}
         );
     }
 

@@ -3,8 +3,8 @@
         Trading Card Marketplace
     </a>
     <button
+        type="button"    
         class="menu-toggle"
-        type="button"
         (click)="toggleMenu()"
         [attr.aria-expanded]="menuOpen"
         aria-label="Toggle navigation menu">
@@ -18,7 +18,7 @@
             Browse Cards
         </a>
         <a
-            routerLink:="/collection"
+            routerLink="/collection"
             routerLinkActive="active"
             (click)="closeMenu()">
             My Collection
@@ -26,6 +26,7 @@
 
         <a
             routerLink="/login"
+            routerLinkActive="active"
             (click)="closeMenu()">
             Login
         </a>
