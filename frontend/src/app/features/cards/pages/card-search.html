@@ -1,0 +1,97 @@
+<section class="search-page">
+    <aside class="account-sidebar">
+        <h2>Account / Settings</h2>
+        <a routerLink="collection">
+            My Collection
+        </a>
+    </aside>
+    <section class="search-results">
+        <h1>Trading Card Listings</h1>
+        @if (loading()){
+            <p>Loading cards...</p>
+        } @else if (errorMessage()){
+            <p class="error-message" role="alert">
+                {{ errorMessage() }}
+            </p>
+        } @else if (results().length === 0){
+            <p>No matching card listings were found.</p>
+        } @else{
+            <div class="card-list">
+                @for (card of visibleResults(); track card.listingId){
+                    <article class="card-result">
+                        <a
+                            class="card-art"
+                            [routerLink]="['/cards', card.id, 'listings', card.listingId]">
+                            @if (card.imageUrl){
+                                <img
+                                    [src]="card.imageUrl"
+                                    [alt]="card.name"
+                                />
+                            } @else {
+                                <div class="image-placeholder">
+                                    Card Art
+                                </div>
+                            }
+                        </a>
+                        <div class="card-information">
+                            <div class="card-description">
+                                <h2>{{ card.name }}</h2>
+                                <p>Category: {{ card.game }}</p>
+                                <p>Rarity: {{ card.rarity }}</p>
+                                <p>Card Number: {{ card.cardNumber }}</p>
+                                <p class="brief-description">{{ card.description }}</p>
+                            </div>
+                            <div class="seller-information">
+                                <p>
+                                    <strong>Supplier:</strong>
+                                    {{ card.sellerName }}
+                                </p>
+                                <p>
+                                    <strong>Price:</strong>
+                                    {{ card.price | currency:'USD' }}
+                                </p>
+                                <p>
+                                    <strong>Condition:</strong>
+                                    {{ card.condition }}
+                                </p>
+                                <button
+                                    type="button"
+                                    disabled
+                                    [disabled]="true">
+                                    Add to Cart
+                                </button>
+                                <a
+                                    [routerLink]="['/cards', card.id, 'listings', card.listingId]">
+                                    View Full Details
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                }
+            </div>
+            <nav class="pagination" aria-label="Search result pages">
+                <button
+                    type="button"
+                    (click)="goToPage(currentPage()-1)"
+                    [disabled]="currentPage() === 1">
+                    Previous
+                </button>
+                @for (page of pageNumbers(); track page){
+                    <button
+                        type="button"
+                        (click)="goToPage(page)"
+                        [class.current-page]="currentPage() === page"
+                        [attr.aria-current]="currentPage() === page ? 'page' : null">
+                        {{ page }}
+                    </button>
+                }
+                <button
+                    type="button"
+                    (click)="goToPage(currentPage() + 1)"
+                    [disabled]="currentPage() === totalPages()">
+                    Next
+                </button>
+            </nav>
+        }
+    </section>
+</section>

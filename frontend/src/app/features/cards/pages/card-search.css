@@ -1,0 +1,143 @@
+.search-page {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.account-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  background: #eee;
+  min-height: 160px;
+}
+
+.account-sidebar h2 {
+  font-size: 1.1rem;
+}
+
+.account-sidebar a {
+  color: #222;
+}
+
+.search-results {
+  min-width: 0;
+}
+
+.search-results h1 {
+  margin-top: 0;
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.card-result {
+  display: grid;
+  grid-template-columns: minmax(150px, 180px) minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.card-art {
+  min-height: 240px;
+  overflow: hidden;
+  background: #eee;
+  border-radius: 5px;
+}
+
+.card-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.image-placeholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  background: #ddd;
+  font-size: 1.5rem;
+}
+
+.card-information {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.card-description h2 {
+  margin-top: 0;
+}
+
+.brief-description {
+  margin-top: 1rem;
+}
+
+.seller-information button {
+  display: block;
+  margin: 1rem 0;
+  padding: 0.65rem 1rem;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.pagination button {
+  min-width: 40px;
+  min-height: 40px;
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  cursor: not-allowed;
+}
+
+.pagination .current-page {
+  font-weight: bold;
+  border: 2px solid currentColor;
+}
+
+.error-message {
+  color: #c62828;
+}
+
+@media (max-width: 850px) {
+  .search-page {
+    grid-template-columns: 1fr;
+  }
+
+  .account-sidebar {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .card-result {
+    grid-template-columns: 1fr;
+  }
+
+  .card-art {
+    min-height: 220px;
+  }
+
+  .card-information {
+    grid-template-columns: 1fr;
+  }
+}

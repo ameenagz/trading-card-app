@@ -1,37 +1,4 @@
 <div class="home-page">
-    <header class="site-header">
-        <a class="application-logo" routerLink="/">
-            <h1>Trading Card Marketplace</h1>
-        </a>
-        <div class="header-center">
-        <!--Search Bar-->
-        <form class="search-form" (ngSubmit)="searchCards()">
-            <input
-                type="search"
-                name="searchQuery"
-                [(ngModel)]="Search for trading cards..."
-                aria-label="Search trading cards"
-            />
-            <button type="submit" [disabled]="!searchQuery.trim()">
-                Search
-            </button>
-        </form>
-        <!--Featured Categories-->
-        <nav class="category-navigation"
-            aria-label="Featured card categories">
-
-            @for(category of categories; track category){
-                <button type="button" (click)="searchByCategory(category)">{{ category }}</button>
-            }
-        </nav>
-        </div>
-        <!--Shopping Cart-->
-        <a class="cart-link" routerLink="/cart">
-            <!--For Cart Icon to be used later: <span class="cart-icon"></span>-->
-            <span>Cart</span>
-            <span class="cart-count"> {{ cartItemCount }}</span>
-        </a>
-    </header>
     <!--Main Content-->
     <div class="home-layout">
         <!--Account/Settings-->
